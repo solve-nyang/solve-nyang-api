@@ -1,0 +1,13 @@
+.git
+.github
+.gradle
+.idea
+build
+out
+bin
+*.iml
+README.md
+
+# 비밀 값(secret.properties)은 이미지에 넣지 않는다. 실행 시 /app/config 에 마운트
+src/main/resources/*.properties
+config

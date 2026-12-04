@@ -46,6 +46,11 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-data-redis:3.4.2'
 }
 
+// Docker 이미지에 bootJar 하나만 들어가도록 plain jar 생성 비활성화
+jar {
+    enabled = false
+}
+
 tasks.named('test') {
     useJUnitPlatform()
 }

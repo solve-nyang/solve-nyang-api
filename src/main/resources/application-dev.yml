@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import:
+      # Docker 컨테이너의 /app/config 에 마운트되는 secret 파일 (GitHub Secret: SECRET_DEV_PROPERTIES)
+      - file:./config/secret.properties
+
+  datasource:
+    url: ${DB.URL}
+    username: ${DB.USERNAME}
+    password: ${DB.PASSWORD}
+    driver-class-name: ${DB.DRIVER}
+  jpa:
+    hibernate:
+      ddl-auto: ${HIBERNATE_DDL_AUTO:none}
+    database-platform: ${DB.DIALECT}
+    properties:
+      hibernate:
+        show_sql: false
+        format_sql: false
+        physical_naming_strategy: ${DB.NAMING_STRATEGY}
+  cloud:
+    aws:
+      credentials:
+        access-key: ${S3.ACCESS_KEY}
+        secret-key: ${S3.SECRET_KEY}
+      region:
+        static: ${S3.REGION}
+      s3:
+        bucket: ${S3.BUCKET}
+      stack:
+        auto: false
+  data:
+    redis:
+      host: ${REDIS.HOST}
+      port: ${REDIS.PORT}
+      timeout: ${REDIS.TIMEOUT}
+      lettuce:
+        pool:
+          max-active: ${REDIS.MAX_ACTIVE}
+          max-idle: ${REDIS.MAX_IDLE}
+          min-idle: ${REDIS.MIN_IDLE}
+          max-wait: ${REDIS.MAX_WAIT}
+        shutdown-timeout: ${REDIS.SHUTDOWN_TIMEOUT}
+
+logging:
+  level:
+    com.ssafy.solvedpick: ${LOG_LEVEL:INFO}

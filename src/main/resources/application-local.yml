@@ -8,11 +8,7 @@ spring:
 
   config:
     import:
-      - database.properties
-      - external.properties
-      - jwt.properties
-      - s3.properties
-      - redis.properties
+      - secret.properties
 
   datasource:
     url: ${DB.URL}
